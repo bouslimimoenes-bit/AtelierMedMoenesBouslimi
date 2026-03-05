@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h4>{{ isEditMode ? 'Modifier' : 'Nouvel' }} atelier</h4>
+        <p class="mb-0 small">Développé par: {{ developpeur }}</p>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="atelierForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Champ Nom -->
+          <div class="mb-3">
+            <label class="form-label">Nom de l'atelier</label>
+            <input type="text" class="form-control" formControlName="nom">
+            <div *ngIf="nom?.invalid && nom?.touched" class="text-danger mt-1">
+              <div *ngIf="nom?.errors?.['required']">Le nom est obligatoire</div>
+              <div *ngIf="nom?.errors?.['minlength']">Minimum 5 caractères</div>
+            </div>
+          </div>
+
+          <!-- Champ Email -->
+          <div class="mb-3">
+            <label class="form-label">Email du formateur</label>
+            <input type="email" class="form-control" formControlName="emailFormateur">
+            <div *ngIf="email?.invalid && email?.touched" class="text-danger mt-1">
+              <div *ngIf="email?.errors?.['email']">Format email invalide</div>
+            </div>
+          </div>
+
+          <!-- Champ Nombre de participants -->
+          <div class="mb-3">
+            <label class="form-label">Nombre de participants</label>
+            <input type="number" class="form-control" formControlName="nbrParticipant">
+            <div *ngIf="nbr?.invalid && nbr?.touched" class="text-danger mt-1">
+              <div *ngIf="nbr?.errors?.['required']">Le nombre est obligatoire</div>
+              <div *ngIf="nbr?.errors?.['min']">Minimum 16 participants</div>
+            </div>
+          </div>
+
+          <!-- Champ Statut -->
+          <div class="mb-3">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" formControlName="statut">
+              <label class="form-check-label">Atelier actif</label>
+            </div>
+          </div>
+
+          <!-- Boutons -->
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary" routerLink="/ateliers">
+              Annuler
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="!atelierForm.valid">
+              {{ isEditMode ? 'Modifier' : 'Créer' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

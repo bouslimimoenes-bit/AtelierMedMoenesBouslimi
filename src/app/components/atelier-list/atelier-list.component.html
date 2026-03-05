@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h2>Liste des ateliers</h2>
+      <p class="text-muted">Développé par: {{ developpeur }}</p>
+    </div>
+    <div class="col-md-6 text-end">
+      <a routerLink="/ateliers/add" class="btn btn-primary">
+        + Nouvel atelier
+      </a>
+    </div>
+  </div>
+  
+  <div *ngIf="loading" class="alert alert-info">
+    Chargement...
+  </div>
+  
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+  
+  <div class="row">
+    <div *ngFor="let atelier of ateliers" class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-header" [ngClass]="getStatutClass(atelier.statut)">
+          <h5 class="card-title text-white mb-0">{{ atelier.nom }}</h5>
+        </div>
+        <div class="card-body">
+          <p><strong>Email:</strong> {{ atelier.emailFormateur || 'Non renseigné' }}</p>
+          <p><strong>Participants:</strong> {{ atelier.nbrParticipant }}</p>
+          <p>
+            <strong>Statut:</strong> 
+            <span class="badge" [ngClass]="getStatutClass(atelier.statut)">
+              {{ getStatutTexte(atelier.statut) }}
+            </span>
+          </p>
+          <p *ngIf="atelier.id"><small>ID: {{ atelier.id }}</small></p>
+        </div>
+        <div class="card-footer">
+          <!-- L'ID est déjà string, pas de conversion nécessaire -->
+          <a [routerLink]="['/ateliers', atelier.id]" class="btn btn-sm btn-info me-2">Détails</a>
+          <a [routerLink]="['/ateliers/edit', atelier.id]" class="btn btn-sm btn-warning me-2">Modifier</a>
+          <button (click)="deleteAtelier(atelier.id)" class="btn btn-sm btn-danger">Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="!loading && ateliers.length === 0" class="alert alert-warning">
+    Aucun atelier trouvé. Créez votre premier atelier !
+  </div>
+</div>
